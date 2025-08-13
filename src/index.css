@@ -1,0 +1,284 @@
+/* src/index.css */
+
+/* Import Bootstrap CSS */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Define CSS variables for light and dark themes */
+:root {
+  --background-light: #fff;
+  --text-light: #000;
+  --card-background-light: #f8f9fa;
+  
+  --background-dark: #141414; /* Netflix dark background */
+  --text-dark: #e5e5e5; /* Light gray text for contrast */
+  --card-background-dark: #222; /* Darker card background */
+}
+
+/* Apply Inter font and base theme colors to the body */
+body {
+  font-family: 'Inter', sans-serif; /* Using a common sans-serif font */
+  background-color: var(--background-light); /* Default to light mode background */
+  color: var(--text-light); /* Default to light mode text color */
+  margin: 0;
+  padding: 0; /* Ensure no default padding */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition for theme changes */
+}
+
+/* Dark mode specific styles for the body */
+body.dark-mode {
+  background-color: var(--background-dark);
+  color: var(--text-dark);
+}
+
+/* Ensure root element takes full height */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Basic link styling for consistency */
+a {
+  text-decoration: none;
+  color: inherit; /* Inherit color from parent */
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Custom scrollbar for a sleek look (optional) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #222;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Movie card specific styles */
+.movie-card {
+  height: 100%;
+  border: none;
+  transition: transform 0.2s ease-in-out;
+  background-color: var(--card-background-light); /* Default to light mode card background */
+  border-radius: 0.5rem; /* Added rounded corners for cards */
+  overflow: hidden; /* Ensures content respects border-radius */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.movie-card img {
+  height: 350px; /* Fixed height for consistency */
+  width: 100%; /* Ensure image fills card width */
+  object-fit: cover; /* Cover the area, cropping if necessary */
+  border-top-left-radius: 0.5rem; /* Match card border-radius */
+  border-top-right-radius: 0.5rem; /* Match card border-radius */
+}
+
+.movie-card:hover {
+  transform: scale(1.05); /* Zoom effect on hover */
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+/* Dark mode specific movie card styles */
+.dark-mode .movie-card {
+  background-color: var(--card-background-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Darker shadow for dark mode */
+}
+
+/* Movie details page specific padding */
+.movie-details-page {
+  padding-top: 5rem;
+}
+
+/* Dark mode specific navbar background */
+.dark-mode .navbar {
+  background-color: #000 !important; /* Ensure navbar is black in dark mode */
+}
+
+/* Dark mode specific button styling (if you have a dedicated dark mode toggle button) */
+.dark-mode .btn-dark-mode {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Additional styling for card body and title for better Netflix look */
+.movie-card .card-body {
+  padding: 1rem;
+}
+
+.movie-card .card-title {
+  font-size: 1.25rem; /* Larger title */
+  font-weight: 600; /* Semi-bold */
+  margin-bottom: 0.5rem;
+  color: var(--text-light); /* Inherit from body or specific light text */
+}
+
+.dark-mode .movie-card .card-title {
+  color: var(--text-dark); /* White for dark mode titles */
+}
+
+.movie-card .card-text { /* For description or other text */
+  font-size: 0.9rem;
+  color: #6c757d; /* Muted text */
+}
+
+.dark-mode .movie-card .card-text {
+  color: #a0a0a0; /* Lighter muted text for dark mode */
+}
+
+.movie-card .card-footer {
+  background-color: transparent; /* Transparent footer background */
+  border-top: none; /* Remove border from footer */
+  padding: 1rem;
+}
+
+/* Styles for the "Add/Remove from Favorites" button on details page */
+.movie-details-page .btn-primary {
+  background-color: #e50914; /* Netflix Red */
+  border-color: #e50914;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.3s ease;
+}
+
+.movie-details-page .btn-primary:hover {
+  background-color: #b20710; /* Darker red on hover */
+  border-color: #b20710;
+}
+
+.movie-details-page .btn-danger { /* For "Remove from Favorites" */
+  background-color: #dc3545; /* Bootstrap danger red */
+  border-color: #dc3545;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.3s ease;
+}
+
+.movie-details-page .btn-danger:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.movie-details-page .btn-secondary { /* For "Back" button */
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.3s ease;
+}
+
+.movie-details-page .btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #545b62;
+}
+
+/* Specific styling for the Netflix Clone brand in Navbar */
+.navbar-brand {
+  font-size: 2.5rem; /* Larger font size */
+  font-weight: 800; /* Extra bold */
+  color: #e50914; /* Netflix Red */
+  letter-spacing: 0.1rem; /* Wider letter spacing */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Subtle text shadow */
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: #b20710; /* Darker red on hover */
+}
+
+/* Navbar links */
+.navbar .nav-link {
+  color: #e5e5e5; /* Default to light gray for dark navbar */
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-left: 1.5rem; /* Spacing between links */
+  transition: color 0.3s ease;
+}
+
+/* Specific style for navbar links in light mode */
+body:not(.dark-mode) .navbar .nav-link {
+  color: #000; /* Black text for light mode navbar links */
+}
+
+.navbar .nav-link:hover {
+  color: #a0a0a0; /* Slightly darker on hover */
+}
+
+/* Adjustments for Bootstrap's container and row for better spacing in dark theme */
+.container {
+  max-width: 1200px; /* Limit container width */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
+.col-lg-3, .col-md-4, .col-sm-6 {
+  padding-left: 15px;
+  padding-right: 15px;
+  box-sizing: border-box;
+}
+
+/* Responsive adjustments for columns */
+@media (min-width: 576px) {
+  .col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .col-md-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+}
+
+@media (min-width: 992px) {
+  .col-lg-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+/* General button styling for Dark Mode Toggle */
+.btn-dark-mode {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid #e5e5e5;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.dark-mode .btn-dark-mode {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+}
